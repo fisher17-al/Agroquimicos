@@ -1,2 +1,78 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fisher Alarcón Agroquímicos</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7f4;color:#333}
+header{background:linear-gradient(90deg,#1b5e20,#4caf50);color:#fff;padding:40px 20px;text-align:center}
+header img{max-width:180px;margin-bottom:15px}
+.btn{display:inline-block;margin-top:10px;padding:10px 20px;background:#ff9800;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;cursor:pointer}
+section{padding:50px 20px;max-width:1200px;margin:auto}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.product-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.product-card h3{margin-top:0;color:#2e7d32}
+.price{font-weight:bold;color:#d35400}
+.cart{position:fixed;top:20px;right:20px;background:#fff;padding:15px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2);width:260px}
+.cart h4{margin-top:0}
+footer{background:#1b5e20;color:#fff;padding:30px 20px;text-align:center}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;padding:15px;border-radius:50%;font-size:22px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<img src="logo-fisher-alarcon.png" alt="Fisher Alarcón Agroquímicos">
+<h1>Fisher Alarcón Agroquímicos</h1>
+<p>Venta de agroquímicos, fertilizantes y productos veterinarios</p>
+</header>
+
+<div class="cart" id="cart">
+<h4>🛒 Carrito</h4>
+<ul id="cartItems"></ul>
+<p><strong>Total:</strong> S/ <span id="total">0</span></p>
+<p>Pago por WhatsApp, Compra Directa o Yape/Plin</p>
+<a class="btn" href="https://wa.me/51927616603">Finalizar por WhatsApp</a>
+</div>
+
+<section>
+<div class="products">
+<script>
+const products=[
+['Lorsban 480 EC','Corteva',45],['Ridomil Gold','Syngenta',120],['Roundup Original','Bayer',38],
+['Karate Zeon','Syngenta',52],['Amistar Top','Syngenta',98],['Furadan 10G','FMC',60],
+['Confidor','Bayer',55],['Gramoxone','Syngenta',42],['Urea 46%','Yara',120],
+['Triple 15','Yara',95],['NPK 20-20-20','Haifa',85],['Cal Agrícola','Local',25],
+['Ivermectina 1%','Agrovet',18],['Albendazol','Drag Pharma',22],['Vitaminas ADE','Montana',30],
+['Oxitetralina','Agrovet',35],['Melaza','Nacional',20],['Rootex','Farmex',40],
+['Bioestimulante','Valagro',70],['Micronutrientes Mix','Haifa',65]
+];
+let total=0;
+function addToCart(name,price){
+ const li=document.createElement('li');
+ li.textContent=name+' - S/ '+price;
+ document.getElementById('cartItems').appendChild(li);
+ total+=price;
+ document.getElementById('total').textContent=total;
+}
+products.forEach(p=>{
+ document.write(`<div class='product-card'><h3>${p[0]}</h3><p>Marca: ${p[1]}</p><p class='price'>S/ ${p[2]}</p><button class='btn' onclick="addToCart('${p[0]}',${p[2]})">Agregar al carrito</button></div>`);
+});
+</script>
+</div>
+</section>
+
+<footer>
+<p><strong>Fisher Alarcón Agroquímicos</strong></p>
+<p>Dirección: Av. Santa Cruz</p>
+<p>Teléfono: 928183831 | WhatsApp: +51 927616603</p>
+<p>Email: fisheralarconalfaro078@gmail.com</p>
+<p>Opciones de venta online: WhatsApp · Compra Directa · Yape / Plin / Transferencia</p>
+<p>© 2025 Todos los derechos reservados</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/51927616603">💬</a>
+
+</body>
+</html>
